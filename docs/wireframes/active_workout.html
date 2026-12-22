@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CamsLog Wireframes — Active Workout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D28D9',
+        'light-on-primary-container': '#DAC5FF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#6B3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF9FC',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FBF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-surface-container-highest': '#E3E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CCC3D7',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F2F0F3',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#6D28D9',
+        'dark-on-primary-container': '#DAC5FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB68B',
+        'dark-on-tertiary': '#522300',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#39393B',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#292A2C',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#303033',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="wf-body" data-wf-single="active_workout">
+  <template id="wf-head-template">  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6D28D9',
+        'light-on-primary-container': '#DAC5FF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#6B3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FBF9FC',
+        'light-surface-dim': '#DBD9DC',
+        'light-surface-bright': '#FBF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF0',
+        'light-surface-container-high': '#E9E7EA',
+        'light-surface-container-highest': '#E3E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E9DFF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7486',
+        'light-outline-variant': '#CCC3D7',
+        'light-inverse-surface': '#303033',
+        'light-inverse-on-surface': '#F2F0F3',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F008D',
+        'dark-primary-container': '#6D28D9',
+        'dark-on-primary-container': '#DAC5FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB68B',
+        'dark-on-tertiary': '#522300',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#39393B',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F1F22',
+        'dark-surface-container-high': '#292A2C',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#303033',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style></template>
+  <div class="wf-app">
+    <aside class="wf-sidebar">
+      <div class="wf-brand"><span class="wf-dot"></span> CamsLog Wireframes</div>
+
+      <div id="wf-screens-section">
+        <div class="wf-section-title">Pantallas</div>
+        <div class="wf-screens" id="wf-screen-list"></div>
+      </div>
+
+      <div class="wf-section-title">Edición</div>
+      <div class="wf-row">
+        <button id="wf-toggle-edit" class="wf-btn wf-btn-primary" type="button">✎ Editar</button>
+        <button id="wf-undo" class="wf-btn" type="button" disabled>↶ Deshacer</button>
+      </div>
+      <div class="wf-row">
+        <button id="wf-reset" class="wf-btn" type="button">⟲ Reiniciar pantalla</button>
+      </div>
+      <div class="wf-row">
+        <button id="wf-export" class="wf-btn" type="button">⬇ Exportar HTML</button>
+        <button id="wf-export-all" class="wf-btn" type="button">⬇ Exportar todas</button>
+      </div>
+
+      <div class="wf-section-title">Inspector</div>
+      <div class="wf-inspector" id="wf-inspector"></div>
+
+      <p class="wf-hint">
+        Activá <b>Editar</b> y hacé clic en cualquier texto del teléfono para escribir.
+        Hacé clic en un bloque para cambiar fondo, color, radio, padding, tamaño u opacidad.
+        Usá las fichas del inspector para subir/bajar en la jerarquía.
+        <kbd>Ctrl/⌘+Z</kbd> deshace, <kbd>Ctrl/⌘+S</kbd> guarda y <kbd>Esc</kbd> deselecciona.
+        Los cambios quedan guardados en este navegador.
+      </p>
+    </aside>
+
+    <main class="wf-stage">
+      <div class="wf-topbar">
+        <span id="wf-topbar-title" class="wf-topbar-title"></span>
+        <span id="wf-topbar-meta" class="wf-topbar-meta"></span>
+      </div>
+      <div class="wf-screen" data-screen="active_workout" data-title="Active Workout">
+        <div class="wf-phone">
+          <div class="wf-frame">
+            <div class="wf-canvas bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-dark-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div>
+      <!-- Contextual Task Flow Header -->
+      <header class="sticky top-0 z-20 bg-dark-surface-container-lowest border-b border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Minimize workout" class="inline-flex items-center justify-center w-11 h-11 rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div>
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Push Day A</h1>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">00:24:18</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Checkpoint saved • every 5 min</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Pause workout" class="inline-flex items-center justify-center w-11 h-11 rounded bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pause</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-full bg-dark-primary text-dark-on-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Finish Workout</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Rest Timer Banner -->
+        <section aria-label="Rest timer" class="flex items-center justify-between gap-gutter-md p-gutter-lg rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-primary">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">vibration</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">REST TIMER • VIBRATE + CHIME</span>
+            </div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg tabular-nums">01:15</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="min-h-[40px] px-gutter-md rounded-full bg-dark-surface-container-highest text-dark-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">+15s</span>
+            </button>
+            <button type="button" class="min-h-[40px] px-gutter-md rounded-full bg-dark-primary text-dark-on-primary">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Skip</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Exercise Preview Switcher (Peek without canceling active) -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="flex items-center justify-start gap-gutter-xs min-h-[40px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface-variant hover:bg-dark-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Prev: Bench Press</span>
+          </button>
+          <button type="button" class="flex items-center justify-end gap-gutter-xs min-h-[40px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface-variant hover:bg-dark-surface-container-low">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Next: OHP</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Current Exercise Card -->
+        <section aria-labelledby="current-exercise-title" class="flex flex-col gap-gutter-md p-gutter-lg rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">EXERCISE 2 OF 6 • 90S REST</span>
+              <h2 id="current-exercise-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Incline Dumbbell Press</h2>
+            </div>
+            <button type="button" aria-label="Temporary exercise options" class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-surface-container text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+            </button>
+          </header>
+
+          <!-- Permanent & Temporary Notes -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant">
+              <span class="material-symbols-outlined text-[16px] text-dark-primary mt-0.5" aria-hidden="true">push_pin</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Permanent note: 30° bench angle, 2s eccentric.</p>
+            </div>
+            <input type="text" aria-label="Temporary note for this workout" placeholder="Add temp note for today&#39;s session..." value="Left shoulder feels tight on warm-up" class="w-full min-h-[40px] px-gutter-md rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-0">
+          </div>
+
+          <!-- Sets Table Header -->
+          <div class="grid grid-cols-12 gap-gutter-sm items-center pt-gutter-sm border-t border-dark-outline-variant">
+            <span data-design-text-token="label-sm" class="col-span-2 font-label text-label-sm text-dark-on-surface-variant">SET</span>
+            <span data-design-text-token="label-sm" class="col-span-4 font-label text-label-sm text-dark-on-surface-variant">WEIGHT</span>
+            <span data-design-text-token="label-sm" class="col-span-4 font-label text-label-sm text-dark-on-surface-variant">REPS</span>
+            <span data-design-text-token="label-sm" class="col-span-2 text-right font-label text-label-sm text-dark-on-surface-variant">DONE</span>
+          </div>
+
+          <!-- Set Rows -->
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Warm-up Set (Done) -->
+            <div class="grid grid-cols-12 gap-gutter-sm items-center p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant">
+              <div class="col-span-2 flex items-center">
+                <span data-design-text-token="label-sm" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">W</span>
+              </div>
+              <div class="col-span-4">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">18.0 kg</span>
+              </div>
+              <div class="col-span-4">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">12</span>
+              </div>
+              <div class="col-span-2 flex justify-end">
+                <button type="button" aria-label="Warm-up set completed" class="inline-flex items-center justify-center w-10 h-10 rounded bg-success text-on-success">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Working Set 1 (Done) -->
+            <div class="grid grid-cols-12 gap-gutter-sm items-center p-gutter-sm rounded bg-dark-surface-container-low border border-dark-outline-variant">
+              <div class="col-span-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">1</span>
+              </div>
+              <div class="col-span-4">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">30.0 kg</span>
+              </div>
+              <div class="col-span-4">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">10</span>
+              </div>
+              <div class="col-span-2 flex justify-end">
+                <button type="button" aria-label="Set 1 completed" class="inline-flex items-center justify-center w-10 h-10 rounded bg-success text-on-success">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Working Set 2 (Current Active) -->
+            <div class="grid grid-cols-12 gap-gutter-sm items-center p-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-primary">
+              <div class="col-span-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">2</span>
+              </div>
+              <div class="col-span-4 flex items-center gap-gutter-xs">
+                <input type="text" aria-label="Weight for set 2 (kg or lb)" value="30.0" class="w-full min-h-[40px] px-gutter-sm rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-0 flex-1 min-w-0">
+                <button type="button" aria-label="Switch unit for set 2 (currently kg)" class="shrink-0 min-h-[40px] px-gutter-sm rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-sm text-dark-on-surface">kg</button>
+              </div>
+              <div class="col-span-4">
+                <input type="text" aria-label="Reps for set 2" value="9" class="w-full min-h-[40px] px-gutter-sm rounded-sm bg-dark-surface-container border border-dark-outline-variant font-mono text-mono-md text-dark-on-surface tabular-nums focus:border-dark-primary focus:ring-0">
+              </div>
+              <div class="col-span-2 flex justify-end">
+                <button type="button" aria-label="Complete set 2" class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:bg-dark-primary hover:text-dark-on-primary">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Working Set 3 (Upcoming) -->
+            <div class="grid grid-cols-12 gap-gutter-sm items-center p-gutter-sm rounded bg-dark-surface-container-lowest border border-dark-outline-variant">
+              <div class="col-span-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">3</span>
+              </div>
+              <div class="col-span-4">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">30.0 kg</span>
+              </div>
+              <div class="col-span-4">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">8–10</span>
+              </div>
+              <div class="col-span-2 flex justify-end">
+                <button type="button" aria-label="Complete set 3" class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Mixed kg/lb sets are allowed — totals are shown in kg.</p>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md rounded bg-dark-surface-container text-dark-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Add Set</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md rounded bg-dark-surface-container text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Temp Edit</span>
+              </button>
+            </div>
+            <button type="button" class="inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md rounded bg-dark-error-container text-dark-on-error-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skip_next</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Drop Exercise</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Contextual Bottom Action Bar -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-dark-surface-container-lowest border-t border-dark-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
+      <button type="button" class="inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-full bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Skip Set</span>
+      </button>
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-xl py-gutter-md rounded-full bg-dark-primary text-dark-on-primary transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Finish Set &amp; Rest (90s)</span>
+      </button>
+    </div>
+
+  </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="wf-toast" class="wf-toast" role="status" aria-live="polite"></div>
+  <script src="editor.js"></script>
+</body>
+</html>
